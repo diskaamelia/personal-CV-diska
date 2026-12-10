@@ -1,0 +1,51 @@
+/* Floating decorative ambient animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(9px) rotate(-5deg);
+  }
+}
+
+@keyframes pulseBeacon {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.18);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.float-reverse {
+  animation: floatReverse 6.4s ease-in-out infinite;
+}
+
+.pulse-beacon {
+  animation: pulseBeacon 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Accessibility: pause infinite ambient loops for reduced-motion users without breaking UI feedback */
+@media (prefers-reduced-motion: reduce) {
+  .float-slow,
+  .float-reverse,
+  .pulse-beacon {
+    animation: none !important;
+  }
+}
